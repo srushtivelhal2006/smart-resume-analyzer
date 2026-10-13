@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Smart Resume Analyzer - Custom Stylesheet
+   SkillOrbit AI Capstone Project
+   ========================================================================== */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --dark-color: #0f172a;
+    --border-color: #e2e8f0;
+    --bg-light: #f8fafc;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #334155;
+    background-color: var(--bg-light);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Gradient Highlights */
+.gradient-text {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Brand Icon */
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 8px;
+}
+
+/* Avatar Circle */
+.avatar-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Drag & Drop Zone */
+.upload-dropzone {
+    border: 2px dashed #cbd5e1;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.upload-dropzone:hover, .upload-dropzone.dragover {
+    border-color: var(--primary-color);
+    background-color: #eff6ff;
+}
+
+/* Score Circle Visualizer */
+.score-circle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 6px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.score-circle-success {
+    border-color: #10b981;
+    background-color: #f0fdf4;
+}
+.score-circle-primary {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+.score-circle-warning {
+    border-color: #f59e0b;
+    background-color: #fffbeb;
+}
+.score-circle-danger {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.score-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--dark-color);
+}
+.score-denominator {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Skills Badges Cloud */
+.skill-badge-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 120px;
+    align-content: flex-start;
+}
+
+.skill-pill {
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+}
+.skill-pill:hover {
+    transform: scale(1.05);
+}
+
+/* Tracking utility */
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .score-circle {
+        width: 90px;
+        height: 90px;
+    }
+    .score-number {
+        font-size: 1.8rem;
+    }
+}

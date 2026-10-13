@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Resume Analyzer | AI-Based ATS Feedback & Scoring{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5 gy-4">
+        <div class="col-lg-7">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-semibold mb-3">
+                <i class="fa-solid fa-sparkles me-1"></i> AI & NLP Powered Career Intelligence
+            </span>
+            <h1 class="display-5 fw-bold text-dark lh-sm mb-3">
+                Optimize Your Resume for <span class="gradient-text">ATS & Industry Standards</span>
+            </h1>
+            <p class="lead text-secondary mb-4">
+                Upload your resume in PDF or DOCX format to receive instant ATS compatibility scores,
+                deep technical skill gap analysis, and rule-based AI feedback engineered to beat recruiter filters.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <div class="d-flex align-items-center gap-2 text-muted small">
+                    <i class="fa-solid fa-circle-check text-success"></i> 100-Point Scoring Engine
+                </div>
+                <div class="d-flex align-items-center gap-2 text-muted small">
+                    <i class="fa-solid fa-circle-check text-success"></i> Role-Specific ATS Keywords
+                </div>
+                <div class="d-flex align-items-center gap-2 text-muted small">
+                    <i class="fa-solid fa-circle-check text-success"></i> Prioritized Actionable Feedback
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden hero-card">
+                <div class="card-body p-4 text-center">
+                    <div class="avatar-circle mx-auto mb-3 bg-primary-subtle text-primary">
+                        <i class="fa-solid fa-file-invoice fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold mb-1">Instant ATS Evaluation</h5>
+                    <p class="text-muted small mb-4">Select your target industry role and upload your resume to begin.</p>
+                    
+                    <!-- Upload Form -->
+                    <form action="{{ url_for('upload_resume') }}" method="POST" enctype="multipart/form-data" id="resumeUploadForm">
+                        
+                        <!-- Drag & Drop Zone -->
+                        <div class="upload-dropzone p-4 rounded-3 border-dashed mb-3 text-center" id="dropZone">
+                            <input type="file" name="resume_file" id="resumeFileInput" class="d-none" accept=".pdf,.docx" required>
+                            <div class="dropzone-content" id="dropzonePrompt">
+                                <i class="fa-solid fa-cloud-arrow-up text-primary fs-1 mb-2"></i>
+                                <h6 class="fw-semibold mb-1">Drag &amp; drop your resume here</h6>
+                                <p class="text-muted small mb-2">Supports PDF (.pdf) or Word (.docx)</p>
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('resumeFileInput').click()">
+                                    Browse Document
+                                </button>
+                            </div>
+                            <div class="dropzone-selected d-none" id="fileSelectedDisplay">
+                                <i class="fa-solid fa-file-circle-check text-success fs-2 mb-2"></i>
+                                <h6 class="fw-bold text-dark mb-1 text-truncate px-2" id="selectedFileName">filename.pdf</h6>
+                                <span class="badge bg-secondary-subtle text-secondary small" id="selectedFileSize">0 KB</span>
+                                <div class="mt-2">
+                                    <button type="button" class="btn btn-sm text-danger p-0 text-decoration-none" id="removeFileBtn">
+                                        <i class="fa-solid fa-trash me-1"></i> Change File
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Target Role Selection -->
+                        <div class="mb-3 text-start">
+                            <label class="form-label fw-semibold small text-secondary">
+                                <i class="fa-solid fa-briefcase text-primary me-1"></i> Target Job Role
+                            </label>
+                            <select name="target_role" class="form-select rounded-3 py-2" required>
+                                {% for key, title, desc in roles %}
+                                    <option value="{{ key }}" {% if key == 'data_analyst' %}selected{% endif %}>
+                                        {{ title }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text small">Select the role you are targeting to match industry keywords.</div>
+                        </div>
+
+                        <!-- Custom Job Description Accordion -->
+                        <div class="accordion mb-4" id="customJdAccordion">
+                            <div class="accordion-item border rounded-3 overflow-hidden">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed py-2 px-3 small fw-semibold text-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#jdCollapse">
+                                        <i class="fa-solid fa-sliders text-primary me-2"></i> Custom Job Description (Optional)
+                                    </button>
+                                </h2>
+                                <div id="jdCollapse" class="accordion-collapse collapse" data-bs-parent="#customJdAccordion">
+                                    <div class="accordion-body p-3 text-start">
+                                        <textarea name="custom_jd" class="form-control small" rows="4" placeholder="Paste the job description or requirements here to calculate TF-IDF keyword match..."></textarea>
+                                        <div class="form-text small">Our NLP engine will extract keywords and calculate match percentage directly against this job posting.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-semibold shadow-sm" id="submitBtn">
+                            <span class="btn-text">
+                                <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Analyze Resume Now
+                            </span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status" id="submitSpinner"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Modules Overview Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center mb-2">
+            <h3 class="fw-bold text-dark">Engineered According to SkillOrbit Specifications</h3>
+            <p class="text-secondary small">Comprehensive 5-module evaluation system built with Python Flask &amp; Rule-Based AI</p>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-primary-subtle text-primary mb-3">
+                        <i class="fa-solid fa-file-lines fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Module 1 &amp; 2: Ingestion &amp; Scoring</h5>
+                    <p class="text-muted small">
+                        Automated extraction for PDF and DOCX files. Transparent 100-point rubric analyzing structure, education, technical skills, projects, contact info, and completeness.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-success-subtle text-success mb-3">
+                        <i class="fa-solid fa-bullseye fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Module 3: ATS Keyword Checker</h5>
+                    <p class="text-muted small">
+                        Matches your resume content against industry taxonomies for roles like Data Analyst, AI Engineer, Web Developer, and Cloud Engineer to calculate ATS match percentage.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-3 hover-lift">
+                <div class="card-body">
+                    <div class="feature-icon bg-warning-subtle text-warning mb-3">
+                        <i class="fa-solid fa-lightbulb fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold">Module 4 &amp; 5: Feedback &amp; Dashboard</h5>
+                    <p class="text-muted small">
+                        Intelligent, prioritized suggestions for impact metrics, missing skills, and certifications. Interactive visual dashboard with Chart.js and printable PDF export.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Evaluations Preview (if available) -->
+    {% if recent_evals %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">
+                <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Recent Resume Evaluations
+            </h5>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                View All History
+            </a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-secondary">
+                    <tr>
+                        <th class="ps-4">Candidate</th>
+                        <th>Target Role</th>
+                        <th>Resume Score</th>
+                        <th>ATS Match</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in recent_evals %}
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-semibold text-dark">{{ item.candidate_name }}</div>
+                            <div class="text-muted small text-truncate" style="max-width: 200px;">{{ item.filename }}</div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border">{{ item.role_title }}</span>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-primary">{{ item.resume_score }}</span><span class="text-muted small">/100</span>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-success">{{ item.ats_score }}%</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if item.resume_score >= 80 else 'primary' if item.resume_score >= 70 else 'warning' if item.resume_score >= 60 else 'danger' }}-subtle text-{{ 'success' if item.resume_score >= 80 else 'primary' if item.resume_score >= 70 else 'warning' if item.resume_score >= 60 else 'danger' }}">
+                                {{ item.grade }} • {{ item.rating }}
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{{ url_for('dashboard', eval_id=item.id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                View Dashboard
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
