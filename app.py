@@ -196,5 +196,17 @@ def api_analyze():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':
+    import webbrowser
+    import threading
+
     port = int(os.environ.get('PORT', 5000))
+
+    def open_browser():
+        webbrowser.open_new(f"http://127.0.0.1:{port}")
+
+    # Only open browser once on initial launch, avoiding duplicate tabs on auto-reload
+    if not os.environ.get('WERKZEUG_RUN_MAIN'):
+        threading.Timer(1.2, open_browser).start()
+
     app.run(host='0.0.0.0', port=port, debug=True)
+
